@@ -1,0 +1,6 @@
+{
+  "name": "Madadgar",
+  "description": "Home and vehicle services marketplace for India with verified workers, INR escrow payments, and English + Hindi UI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

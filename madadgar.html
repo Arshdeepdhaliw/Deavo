@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madadgar (मददगार) — Home &amp; Vehicle Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EFE8;
+      --ink: #181C22;
+      --muted: #565E6B;
+      --primary: #D95D24;
+      --primary-soft: #FFE5D6;
+      --secondary: #16263B;
+      --secondary-soft: #DCE6F4;
+      --emerald: #1B7F5C;
+      --emerald-soft: #D3F4E5;
+      --danger: #BA1A1A;
+      --danger-soft: #FFDAD6;
+      --outline: #D8D0C5;
+      --shadow: 0 10px 30px rgba(22, 38, 59, 0.08);
+    }
+
+    body.dark {
+      --bg: #11161E;
+      --surface: #19202B;
+      --surface-alt: #232C3B;
+      --ink: #F2F0EC;
+      --muted: #A7B0BE;
+      --primary: #FF8A50;
+      --primary-soft: #6B2806;
+      --secondary: #DCE6F4;
+      --secondary-soft: #253852;
+      --emerald: #62DBA6;
+      --emerald-soft: #0D4D37;
+      --danger: #FFB4AB;
+      --danger-soft: #93000A;
+      --outline: #333E4F;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    h1, h2, h3, .display {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      margin: 0;
+    }
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px 90px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #16263B;
+      color: #FF8A50;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill-btn, .btn {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--outline);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn {
+      border-radius: 14px;
+      min-height: 44px;
+      padding: 10px 18px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: transparent;
+    }
+    body.dark .btn-primary { color: #2b0f00; }
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+      border-color: transparent;
+    }
+    body.dark .btn-emerald { color: #002b1b; }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: transparent;
+    }
+    body.dark .pill-btn.active { color: #2b0f00; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #16263B 0%, #273D5C 65%, #D95D24 140%);
+      color: #FAF7F2;
+      border: none;
+    }
+    .hero-card p { color: #dce6f4; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: 18px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .cat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    .badge-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 10px 0 6px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--outline);
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .between { justify-content: space-between; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .divider { height: 1px; background: var(--outline); margin: 14px 0; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 15, 24, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .chat-box {
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      background: var(--bg);
+      border-radius: 14px;
+      border: 1px solid var(--outline);
+      margin-bottom: 10px;
+    }
+    .bubble {
+      padding: 9px 12px;
+      border-radius: 12px;
+      max-width: 82%;
+      font-size: 13px;
+    }
+    .bubble.mine {
+      align-self: flex-end;
+      background: var(--primary-soft);
+    }
+    .bubble.other {
+      align-self: flex-start;
+      background: var(--surface-alt);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16263B;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 80;
+      display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">M</div>
+        <div>
+          <h2 id="brandTitle">Madadgar</h2>
+          <div class="muted" id="brandSub">India Home &amp; Vehicle Services • ₹ INR</div>
+        </div>
+      </div>
+
+      <div class="toolbar-actions" id="mainToolbar"></div>
+    </header>
+
+    <main id="appRoot"></main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalContent"></div>
+  </div>
+  <div class="toast" id="toastEl"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "madadgar_web_demo_v1";
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatInr(paise) {
+        const rs = (paise || 0) / 100;
+        return "₹" + rs.toLocaleString("en-IN", { maximumFractionDigits: paise % 100 === 0 ? 0 : 2 });
+      }
+
+      function calcSplit(grossPaise, commissionBps, gstBps) {
+        const commission = Math.floor((grossPaise * commissionBps) / 10000);
+        const gst = Math.floor((commission * gstBps) / 10000);
+        const workerNet = grossPaise - commission - gst;
+        return { grossPaise, commission, gst, workerNet };
+      }
+
+      function redactPreHire(text, isHired) {
+        if (isHired) return { text: text.trim(), redacted: false };
+        let out = text.trim();
+        let redacted = false;
+        const phoneRe = /(\+?91[-\s]?)?[6-9]\d{9}|\d{5}[-\s]\d{5}/g;
+        const upiRe = /[a-zA-Z0-9._-]+@[a-zA-Z]{2,}/g;
+        if (phoneRe.test(out)) { out = out.replace(phoneRe, "[Phone Hidden Until Hire]"); redacted = true; }
+        if (upiRe.test(out)) { out = out.replace(upiRe, "[Pay In-App Only]"); redacted = true; }
+        return { text: out, redacted };
+      }
+
+      const DEFAULT_CATEGORIES = [
+        { id: "ac-repair", icon: "❄️", en: "AC Repair & Service", hi: "एसी मरम्मत और सर्विस", descEn: "Split & window AC cooling, gas & jet wash", descHi: "स्प्लिट व विंडो एसी गैस और कूलिंग सुधार" },
+        { id: "fan-repair", icon: "🌀", en: "Fan & Appliance", hi: "पंखा और उपकरण", descEn: "Ceiling, exhaust & cooler motor repair", descHi: "सीलिंग, एग्जॉस्ट पंखा और कूलर रिपेयर" },
+        { id: "electrician", icon: "⚡", en: "Electrician", hi: "इलेक्ट्रीशियन", descEn: "MCB, switchboard & inverter wiring", descHi: "एमसीबी, स्विचबोर्ड और इन्वर्टर वायरिंग" },
+        { id: "plumber", icon: "🔧", en: "Plumber", hi: "प्लंबर", descEn: "Tap leak, pipe block, motor & tank", descHi: "नल लीकेज, पाइप और मोटर रिपेयर" },
+        { id: "car-repair", icon: "🚗", en: "Car Mechanic", hi: "कार मैकेनिक", descEn: "Jumpstart, battery, brake & AC check", descHi: "बैटरी, जंपस्टार्ट, ब्रेक और एसी जांच" },
+        { id: "bike-repair", icon: "🏍️", en: "Bike & Scooter", hi: "बाइक और स्कूटर", descEn: "Puncture, clutch, oil & starting help", descHi: "पंक्चर, क्लच और स्टार्टिंग सहायता" }
+      ];
+
+      function initialState() {
+        return {
+          lang: "en",
+          dark: false,
+          screen: "auth", // auth | workspace
+          dpdpAccepted: false,
+          user: {
+            id: "user-cust-1",
+            name: "Aarav Sharma",
+            phone: "+919876543210",
+            city: "Bengaluru",
+            role: "customer" // customer | worker | admin
+          },
+          commissionBps: 1500,
+          gstBps: 1800,
+          categories: DEFAULT_CATEGORIES,
+          workers: [
+            { id: "w-rajesh", name: "Rajesh Sharma", city: "Bengaluru", phone: "+919845011223", idType: "Aadhaar", last4: "4821", status: "approved", skills: ["ac-repair", "fan-repair", "electrician"], rating: 4.85, reviews: 34, completed: 42, walletPaise: 245000, upi: "rajesh@okicici" },
+            { id: "w-imran", name: "Imran Khan", city: "Bengaluru", phone: "+919900144556", idType: "Driving Licence", last4: "9034", status: "approved", skills: ["car-repair", "bike-repair"], rating: 4.72, reviews: 19, completed: 25, walletPaise: 182000, upi: "imran@ybl" },
+            { id: "w-suresh", name: "Suresh Yadav", city: "Jaipur", phone: "+919784522110", idType: "PAN", last4: "619F", status: "pending", skills: ["plumber", "electrician"], rating: 0, reviews: 0, completed: 0, walletPaise: 0, upi: "suresh@okaxis" }
+          ],
+          jobs: [
+            {
+              id: "job-101",
+              customerId: "cust-anita",
+              customerName: "Anita Nair",
+              customerPhone: "+919880123456",
+              categoryId: "ac-repair",
+              title: "Split AC not cooling & water dripping",
+              description: "1.5T Voltas AC blowing warm air since morning.",
+              address: "4th Cross, Indiranagar, Bengaluru",
+              slot: "Today, 4:00 PM – 6:00 PM",
+              status: "open",
+              hiredWorkerId: null,
+              agreedPaise: null,
+              paymentMode: null,
+              photos: []
+            }
+          ],
+          offers: [
+            { id: "off-1", jobId: "job-101", workerId: "w-rajesh", workerName: "Rajesh Sharma", rating: 4.85, amountPaise: 85000, etaMins: 45, note: "Drain pipe + gas pressure check included.", status: "pending" }
+          ],
+          payments: [],
+          ledger: [],
+          messages: [],
+          disputes: [],
+          reviews: [],
+          notifications: [],
+          payouts: []
+        };
+      }
+
+      let state = (() => {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          return saved ? JSON.parse(saved) : initialState();
+        } catch {
+          return initialState();
+        }
+      })();
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function toast(msg) {
+        const el = document.getElementById("toastEl");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function t(en, hi) {
+        return state.lang === "hi" ? hi : en;
+      }
+
+      function closeModal() {
+        document.getElementById("modalBackdrop").classList.remove("open");
+      }
+
+      function openModal(html) {
+        const modal = document.getElementById("modalContent");
+        modal.innerHTML = html;
+        document.getElementById("modalBackdrop").classList.add("open");
+      }
+
+      document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+        if (e.target.id === "modalBackdrop") closeModal();
+      });
+
+      function renderToolbar() {
+        document.body.classList.toggle("dark", !!state.dark);
+        document.getElementById("brandTitle").textContent = t("Madadgar", "मददगार");
+        document.getElementById("brandSub").textContent = t("India Home & Vehicle Services • ₹ INR", "भारत घर व वाहन सेवाएं • ₹ INR");
+
+        const unread = state.notifications.filter((n) => !n.read).length;
+        const bar = document.getElementById("mainToolbar");
+
+        let html = `
+          <button class="pill-btn" id="btnLang">${state.lang === "en" ? "EN / हिं" : "हिं / EN"}</button>
+          <button class="pill-btn" id="btnTheme">${state.dark ? "☀️ Light" : "🌙 Dark"}</button>
+        `;
+        if (state.screen === "workspace") {
+          html += `
+            <button class="pill-btn ${state.user.role === "customer" ? "active" : ""}" data-role="customer">${t("Customer", "ग्राहक")}</button>
+            <button class="pill-btn ${state.user.role === "worker" ? "active" : ""}" data-role="worker">${t("Worker", "मददगार")}</button>
+            <button class="pill-btn ${state.user.role === "admin" ? "active" : ""}" data-role="admin">${t("Admin", "एडमिन")}</button>
+            <button class="pill-btn" id="btnNotifs">🔔 ${unread > 0 ? unread : ""}</button>
+            <button class="pill-btn" id="btnReset">${t("Reset", "रीसेट")}</button>
+          `;
+        }
+        bar.innerHTML = html;
+
+        document.getElementById("btnLang").onclick = () => {
+          state.lang = state.lang === "en" ? "hi" : "en";
+          save(); render();
+        };
+        document.getElementById("btnTheme").onclick = () => {
+          state.dark = !state.dark;
+          save(); render();
+        };
+        bar.querySelectorAll("[data-role]").forEach((btn) => {
+          btn.onclick = () => {
+            state.user.role = btn.getAttribute("data-role");
+            save(); render();
+          };
+        });
+        const notifBtn = document.getElementById("btnNotifs");
+        if (notifBtn) {
+          notifBtn.onclick = () => showNotificationsModal();
+        }
+        const resetBtn = document.getElementById("btnReset");
+        if (resetBtn) {
+          resetBtn.onclick = () => {
+            state = initialState();
+            save(); render();
+            toast(t("Demo data reset", "डेमो डेटा रीसेट हो गया"));
+          };
+        }
+      }
+
+      function renderAuthScreen() {
+        const root = document.getElementById("appRoot");
+        root.innerHTML = `
+          <div class="card hero-card">
+            <span class="badge badge-emerald">DPDP Act Compliant • +91 OTP • INR Escrow</span>
+            <h1 style="margin-top:10px; font-size:28px;">${t("Trusted Home & Vehicle Helpers Near You", "आपके आस-पास भरोसेमंद घर और वाहन मददगार")}</h1>
+            <p style="margin-top:8px;">${t("Post AC, Fan, Electrician, Plumber, Car or Bike jobs. Compare verified offers and pay safely via Escrow or Cash on Job.", "एसी, पंखा, बिजली, प्लंबर, कार या बाइक की समस्या पोस्ट करें। सत्यापित ऑफ़र चुनें और एस्क्रो से सुरक्षित भुगतान करें।")}</p>
+          </div>
+          <div class="card">
+            <h3>${t("Step 1: DPDP Consent & +91 Mobile Sign-In", "चरण 1: DPDP सहमति और +91 मोबाइल लॉगिन")}</h3>
+            <label><input type="checkbox" id="chkDpdp" style="width:auto;margin-right:8px;" ${state.dpdpAccepted ? "checked" : ""}> ${t("I accept Madadgar Privacy Policy & DPDP data terms (phone hidden until hire, erasable anytime).", "मैं मददगार गोपनीयता नीति और DPDP शर्तों से सहमत हूँ (हायर होने तक नंबर छिपा रहेगा)।")}</label>
+            <div class="grid-2">
+              <div>
+                <label>${t("Full Name", "पूरा नाम")}</label>
+                <input id="inpName" value="${esc(state.user.name)}" />
+              </div>
+              <div>
+                <label>${t("Indian Mobile (+91)", "भारतीय मोबाइल (+91)")}</label>
+                <input id="inpPhone" value="${esc(state.user.phone.replace("+91", ""))}" maxlength="10" />
+              </div>
+              <div>
+                <label>${t("City", "शहर")}</label>
+                <input id="inpCity" value="${esc(state.user.city)}" />
+              </div>
+              <div>
+                <label>${t("6-Digit OTP (Demo: 123456)", "6-अंकीय OTP (डेमो: 123456)")}</label>
+                <input id="inpOtp" value="123456" maxlength="6" />
+              </div>
+            </div>
+            <div class="row" style="margin-top:16px;">
+              <button class="btn btn-primary" id="btnEnterApp">${t("Verify & Enter Madadgar", "सत्यापित करें और आगे बढ़ें")}</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("btnEnterApp").onclick = () => {
+          const dpdp = document.getElementById("chkDpdp").checked;
+          const name = document.getElementById("inpName").value.trim();
+          const digits = document.getElementById("inpPhone").value.replace(/\D/g, "");
+          const city = document.getElementById("inpCity").value.trim();
+          const otp = document.getElementById("inpOtp").value.trim();
+          if (!dpdp) return toast(t("Please accept DPDP consent", "कृपया DPDP सहमति चुनें"));
+          if (!/^[6-9]\d{9}$/.test(digits)) return toast(t("Enter valid 10-digit Indian mobile", "मान्य 10-अंकीय नंबर दर्ज करें"));
+          if (!/^\d{6}$/.test(otp)) return toast(t("Enter 6-digit OTP", "6-अंकीय OTP दर्ज करें"));
+          state.dpdpAccepted = true;
+          state.user.name = name || "Customer";
+          state.user.phone = "+91" + digits;
+          state.user.city = city || "Bengaluru";
+          state.screen = "workspace";
+          save(); render();
+        };
+      }
+
+      function renderCustomerWorkspace() {
+        const myJobs = state.jobs.filter((j) => j.customerId === state.user.id);
+        return `
+          <div class="card hero-card">
+            <div class="row between">
+              <div>
+                <h2>${t("Namaste", "नमस्ते")}, ${esc(state.user.name)}</h2>
+                <p style="margin:4px 0 0;">${esc(state.user.city)} • ${t("Escrow protected until you confirm work done", "काम की पुष्टि होने तक भुगतान एस्क्रो में सुरक्षित")}</p>
+              </div>
+              <button class="btn btn-primary" id="btnNewJob">+ ${t("Post Problem", "समस्या पोस्ट करें")}</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:12px;">${t("Service Categories", "सेवा श्रेणियाँ")}</h3>
+            <div class="grid-2">
+              ${state.categories.map((c) => `
+                <div class="cat-card" data-cat="${esc(c.id)}">
+                  <div style="font-size:24px;">${c.icon}</div>
+                  <h3 style="font-size:16px; margin-top:6px;">${esc(state.lang === "hi" ? c.hi : c.en)}</h3>
+                  <div class="muted" style="margin-top:4px;">${esc(state.lang === "hi" ? c.descHi : c.descEn)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:12px;">${t("Your Posted Jobs", "आपके पोस्ट किए गए काम")} (${myJobs.length})</h3>
+            ${myJobs.length === 0 ? `<div class="muted">${t("Tap any category above or '+ Post Problem' to test the full Customer -> Escrow -> Rating flow.", "पूरा ग्राहक -> एस्क्रो -> रेटिंग फ़्लो टेस्ट करने के लिए कोई श्रेणी चुनें।")}</div>` : myJobs.map((j) => renderJobCardHtml(j)).join("")}
+          </div>
+        `;
+      }
+
+      function renderJobCardHtml(job) {
+        const offers = state.offers.filter((o) => o.jobId === job.id);
+        const payment = state.payments.find((p) => p.jobId === job.id);
+        const isHired = ["hired", "worker_done", "completed", "disputed"].includes(job.status);
+        const worker = state.workers.find((w) => w.id === job.hiredWorkerId);
+        const canReview = job.status === "completed" && !state.reviews.some((r) => r.jobId === job.id);
+
+        return `
+          <div class="card" style="background:var(--bg); margin-bottom:12px;">
+            <div class="row between">
+              <div>
+                <h3 style="font-size:17px;">${esc(job.title)}</h3>
+                <div class="muted">${esc(job.address)} • ${esc(job.slot)}</div>
+              </div>
+              <span class="badge ${job.status === "completed" ? "badge-emerald" : job.status === "disputed" || job.status === "cancelled" ? "badge-danger" : ""}">${esc(job.status)}</span>
+            </div>
+            <p style="font-size:14px; margin:8px 0;">${esc(job.description)}</p>
+            <div class="muted" style="margin-bottom:8px;">
+              ${isHired
+                ? `📞 ${t("Contact Unlocked", "फ़ोन अनलॉक")}: ${esc(state.user.role === "worker" ? job.customerPhone : (worker ? worker.phone : "+919845011223"))}`
+                : `🔒 ${t("Phone numbers hidden until hired", "हायर होने तक फ़ोन नंबर छिपा है")}`}
+            </div>
+
+            ${payment ? `
+              <div class="card" style="padding:10px; background:var(--emerald-soft); border-color:var(--emerald); margin-bottom:10px;">
+                <strong>${esc(payment.mode === "razorpay_escrow" ? "Razorpay Escrow" : "Cash on Job")} • ${esc(payment.status)}</strong>
+                <div class="muted" style="color:var(--ink);">
+                  Gross: ${formatInr(payment.grossPaise)} | Commission (${payment.commissionBps / 100}%): ${formatInr(payment.commission)} | 18% GST: ${formatInr(payment.gst)} | Worker Net: <strong>${formatInr(payment.workerNet)}</strong>
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="row">
+              <button class="btn" data-chat="${esc(job.id)}">💬 ${t("In-App Chat", "चैट")}</button>
+              ${state.user.role === "customer" && job.status === "worker_done" ? `<button class="btn btn-emerald" data-confirm="${esc(job.id)}">✓ ${t("Confirm & Release ₹", "पुष्टि करें व ₹ जारी करें")}</button>` : ""}
+              ${state.user.role === "worker" && job.status === "hired" ? `<button class="btn btn-emerald" data-done="${esc(job.id)}">✓ ${t("Mark Job Done", "काम पूरा चिह्नित करें")}</button>` : ""}
+              ${["hired", "worker_done"].includes(job.status) ? `<button class="btn btn-danger" data-dispute="${esc(job.id)}">⚠ ${t("Dispute", "विवाद")}</button>` : ""}
+              ${state.user.role === "customer" && ["open", "hired"].includes(job.status) ? `<button class="btn" data-cancel="${esc(job.id)}">${t("Cancel & Refund", "रद्द करें")}</button>` : ""}
+              ${state.user.role === "customer" && canReview ? `<button class="btn btn-primary" data-review="${esc(job.id)}">★ ${t("Rate Worker", "रेटिंग दें")}</button>` : ""}
+            </div>
+
+            ${job.status === "open" && state.user.role === "customer" ? `
+              <div class="divider"></div>
+              <strong style="font-size:13px;">${t("Verified Offers", "सत्यापित ऑफ़र")} (${offers.length})</strong>
+              ${offers.map((o) => `
+                <div class="row between" style="margin-top:8px; padding:10px; background:var(--surface); border:1px solid var(--outline); border-radius:12px;">
+                  <div>
+                    <strong>${esc(o.workerName)}</strong> <span class="badge badge-emerald">★ ${o.rating}</span>
+                    <div class="muted">${esc(o.note)} • ETA ${o.etaMins} mins</div>
+                  </div>
+                  <div class="row">
+                    <strong>${formatInr(o.amountPaise)}</strong>
+                    <button class="btn btn-primary" data-hire="${esc(job.id)}|${esc(o.id)}">${t("Hire & Pay", "हायर करें")}</button>
+                  </div>
+                </div>
+              `).join("")}
+            ` : ""}
+          </div>
+        `;
+      }
+
+      function renderWorkerWorkspace() {
+        let me = state.workers.find((w) => w.id === state.user.id);
+        const openJobs = state.jobs.filter((j) => j.status === "open");
+        const myAssigned = state.jobs.filter((j) => me && j.hiredWorkerId === me.id);
+
+        return `
+          <div class="card hero-card">
+            <div class="row between">
+              <div>
+                <h2>${t("Worker Partner Console", "मददगार पार्टनर डैशबोर्ड")}</h2>
+                <p style="margin:4px 0 0;">
+                  ${me ? `${esc(me.idType)} (•••• ${esc(me.last4)}) • ${t("Status", "स्थिति")}: ${esc(me.status.toUpperCase())}` : t("Register Govt ID + Selfie to start sending ₹ offers", "ऑफ़र भेजने के लिए सरकारी आईडी और सेल्फ़ी दर्ज करें")}
+                </p>
+              </div>
+              ${me ? `<div style="text-align:right;"><div class="muted" style="color:#dce6f4;">Wallet</div><h2 style="color:#fff;">${formatInr(me.walletPaise)}</h2></div>` : ""}
+            </div>
+          </div>
+
+          ${!me ? `
+            <div class="card">
+              <h3>${t("Worker KYC Registration", "मददगार KYC पंजीकरण")}</h3>
+              <div class="grid-2">
+                <div>
+                  <label>Govt ID Type</label>
+                  <select id="kycIdType"><option>Aadhaar</option><option>PAN</option><option>Driving Licence</option></select>
+                </div>
+                <div>
+                  <label>Last 4 Digits</label>
+                  <input id="kycLast4" value="7721" maxlength="4" />
+                </div>
+                <div>
+                  <label>UPI ID for Payouts</label>
+                  <input id="kycUpi" value="partner@okicici" />
+                </div>
+                <div>
+                  <label>Service Skills</label>
+                  <input id="kycSkills" value="ac-repair, electrician" />
+                </div>
+              </div>
+              <button class="btn btn-primary" id="btnSubmitKyc" style="margin-top:14px;">${t("Submit KYC for Admin Approval", "एडमिन स्वीकृति के लिए भेजें")}</button>
+            </div>
+          ` : `
+            ${me.status !== "approved" ? `
+              <div class="card" style="border-color:var(--primary); background:var(--primary-soft);">
+                <strong>⏳ ${t("KYC Pending Admin Approval — switch to Admin tab to approve yourself and test bidding!", "KYC एडमिन स्वीकृति लंबित — एडमिन टैब में जाकर स्वीकृत करें!")}</strong>
+              </div>
+            ` : ""}
+
+            <div class="card">
+              <div class="row between">
+                <h3>${t("Wallet & Razorpay Route Payout", "वॉलेट और निकासी")}</h3>
+                <button class="btn btn-emerald" id="btnWithdraw" ${me.walletPaise < 10000 ? "disabled" : ""}>${t("Withdraw All to UPI", "UPI में निकालें")}</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom:10px;">${t("Nearby Open Jobs", "नज़दीकी खुले काम")} (${openJobs.length})</h3>
+              ${openJobs.map((j) => `
+                <div class="row between" style="padding:12px; border:1px solid var(--outline); border-radius:14px; margin-bottom:8px;">
+                  <div>
+                    <strong>${esc(j.title)}</strong>
+                    <div class="muted">${esc(j.address)} • ${esc(j.slot)}</div>
+                  </div>
+                  <button class="btn btn-primary" data-bid="${esc(j.id)}" ${me.status !== "approved" ? "disabled" : ""}>${t("Send ₹ Quote", "₹ ऑफ़र भेजें")}</button>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom:10px;">${t("My Hired & Completed Jobs", "मेरे चुने गए काम")} (${myAssigned.length})</h3>
+              ${myAssigned.map((j) => renderJobCardHtml(j)).join("")}
+            </div>
+          `}
+        `;
+      }
+
+      function renderAdminWorkspace() {
+        const gmv = state.payments.filter((p) => p.status !== "refunded").reduce((s, p) => s + p.grossPaise, 0);
+        const held = state.payments.filter((p) => p.status === "held_in_escrow").reduce((s, p) => s + p.grossPaise, 0);
+        const comm = state.payments.filter((p) => p.status === "released" || p.status === "cash_settled").reduce((s, p) => s + p.commission, 0);
+        const gst = state.payments.filter((p) => p.status === "released" || p.status === "cash_settled").reduce((s, p) => s + p.gst, 0);
+        const pendingWorkers = state.workers.filter((w) => w.status === "pending");
+        const openDisputes = state.disputes.filter((d) => d.status === "open");
+
+        return `
+          <div class="grid-4" style="margin-bottom:16px;">
+            <div class="card"><div class="muted">GMV</div><h2>${formatInr(gmv)}</h2></div>
+            <div class="card"><div class="muted">Escrow Held</div><h2>${formatInr(held)}</h2></div>
+            <div class="card"><div class="muted">Commission</div><h2>${formatInr(comm)}</h2></div>
+            <div class="card"><div class="muted">18% GST</div><h2>${formatInr(gst)}</h2></div>
+          </div>
+
+          <div class="card">
+            <h3>${t("Configurable Platform Commission", "कमीशन दर सेटिंग")}</h3>
+            <div class="row" style="margin-top:10px;">
+              <input type="number" id="inpCommPct" value="${state.commissionBps / 100}" min="0" max="50" style="max-width:120px;" />
+              <span>% (+18% GST on commission)</span>
+              <button class="btn btn-primary" id="btnSaveComm">${t("Update %", "सेव करें")}</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>${t("Pending Worker KYC Approvals", "लंबित मददगार KYC")} (${pendingWorkers.length})</h3>
+            ${pendingWorkers.length === 0 ? `<div class="muted" style="margin-top:8px;">All KYC requests processed.</div>` : pendingWorkers.map((w) => `
+              <div class="row between" style="margin-top:10px; padding:12px; border:1px solid var(--outline); border-radius:14px;">
+                <div>
+                  <strong>${esc(w.name)}</strong> (${esc(w.city)})
+                  <div class="muted">${esc(w.idType)} •••• ${esc(w.last4)} • Skills: ${esc(w.skills.join(", "))}</div>
+                </div>
+                <div class="row">
+                  <button class="btn btn-emerald" data-kyc-ok="${esc(w.id)}">Approve</button>
+                  <button class="btn btn-danger" data-kyc-no="${esc(w.id)}">Reject</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="card">
+            <h3>${t("Open Disputes", "खुले विवाद")} (${openDisputes.length})</h3>
+            ${openDisputes.length === 0 ? `<div class="muted" style="margin-top:8px;">No open disputes.</div>` : openDisputes.map((d) => `
+              <div class="row between" style="margin-top:10px; padding:12px; border:1px solid var(--danger); border-radius:14px;">
+                <div><strong>${esc(d.jobTitle)}</strong><div class="muted">${esc(d.reason)}</div></div>
+                <div class="row">
+                  <button class="btn btn-primary" data-disp-refund="${esc(d.id)}">Refund Customer</button>
+                  <button class="btn btn-emerald" data-disp-release="${esc(d.id)}">Release to Worker</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="card">
+            <h3>${t("Immutable Escrow Ledger", "एस्क्रो लेज़र")} (${state.ledger.length})</h3>
+            ${state.ledger.length === 0 ? `<div class="muted" style="margin-top:8px;">Ledger entries appear when payments are held or released.</div>` : state.ledger.map((l) => `
+              <div class="row between" style="padding:8px 0; border-bottom:1px solid var(--outline);">
+                <div><span class="badge">${esc(l.type)}</span> <span class="muted">${esc(l.note)}</span></div>
+                <strong>${formatInr(l.amountPaise)}</strong>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      function showPostJobModal(preCatId) {
+        openModal(`
+          <h3>${t("Post a Service Request", "नई समस्या पोस्ट करें")}</h3>
+          <label>${t("Category", "श्रेणी")}</label>
+          <select id="pjCat">
+            ${state.categories.map((c) => `<option value="${esc(c.id)}" ${c.id === preCatId ? "selected" : ""}>${esc(state.lang === "hi" ? c.hi : c.en)}</option>`).join("")}
+          </select>
+          <label>${t("Problem Title", "समस्या शीर्षक")}</label>
+          <input id="pjTitle" placeholder="e.g., Split AC not cooling" />
+          <label>${t("Description", "विवरण")}</label>
+          <textarea id="pjDesc" rows="3" placeholder="Explain issue, model, parking/floor..."></textarea>
+          <label>${t("Address Pin", "पता / लोकेशन")}</label>
+          <input id="pjAddr" value="Indiranagar, ${esc(state.user.city)}" />
+          <label>${t("Preferred Time Slot", "पसंदीदा समय")}</label>
+          <select id="pjSlot">
+            <option>Immediate (Within 2 hrs)</option>
+            <option selected>Today, 4:00 PM – 6:00 PM</option>
+            <option>Tomorrow, 9:00 AM – 11:00 AM</option>
+          </select>
+          <div class="row" style="margin-top:14px;">
+            <button class="btn btn-primary" id="btnCreateJob">${t("Post & Receive Offers", "पोस्ट करें")}</button>
+            <button class="btn" id="btnCloseModal">${t("Cancel", "रद्द करें")}</button>
+          </div>
+        `);
+        document.getElementById("btnCloseModal").onclick = closeModal;
+        document.getElementById("btnCreateJob").onclick = () => {
+          const title = document.getElementById("pjTitle").value.trim();
+          const desc = document.getElementById("pjDesc").value.trim();
+          const addr = document.getElementById("pjAddr").value.trim();
+          const catId = document.getElementById("pjCat").value;
+          const slot = document.getElementById("pjSlot").value;
+          if (title.length < 4 || desc.length < 6) return toast("Enter title & description");
+          const jobId = "job-" + Date.now();
+          state.jobs.unshift({
+            id: jobId,
+            customerId: state.user.id,
+            customerName: state.user.name,
+            customerPhone: state.user.phone,
+            categoryId: catId,
+            title,
+            description: desc,
+            address: addr,
+            slot,
+            status: "open",
+            hiredWorkerId: null,
+            agreedPaise: null,
+            paymentMode: null
+          });
+          // Seed 2 nearby verified offers immediately
+          state.offers.unshift(
+            { id: "off-" + Date.now() + "1", jobId, workerId: "w-rajesh", workerName: "Rajesh Sharma", rating: 4.85, amountPaise: 65000, etaMins: 40, note: "Nearby — full checkup included.", status: "pending" },
+            { id: "off-" + Date.now() + "2", jobId, workerId: "w-imran", workerName: "Imran Khan", rating: 4.72, amountPaise: 78000, etaMins: 55, note: "Can bring replacement spares if needed.", status: "pending" }
+          );
+          state.notifications.unshift({ id: "n-" + Date.now(), title: "2 Verified Offers Received", body: `Quotes arrived for ${title}`, read: false });
+          closeModal();
+          save(); render();
+          toast(t("Job posted & 2 verified offers received!", "काम पोस्ट हुआ और 2 ऑफ़र आए!"));
+        };
+      }
+
+      function showCheckoutModal(jobId, offerId) {
+        const job = state.jobs.find((j) => j.id === jobId);
+        const offer = state.offers.find((o) => o.id === offerId);
+        if (!job || !offer) return;
+        const split = calcSplit(offer.amountPaise, state.commissionBps, state.gstBps);
+        openModal(`
+          <h3>${t("Escrow Checkout", "एस्क्रो भुगतान")}</h3>
+          <p class="muted">${esc(offer.workerName)} • ${esc(job.title)}</p>
+          <div class="card" style="background:var(--bg); padding:12px;">
+            <div>${t("Quoted Amount", "कुल राशि")}: <strong>${formatInr(split.grossPaise)}</strong></div>
+            <div class="muted">${t("Platform Commission", "प्लेटफ़ॉर्म कमीशन")} (${state.commissionBps / 100}%): ${formatInr(split.commission)}</div>
+            <div class="muted">GST (18% on commission): ${formatInr(split.gst)}</div>
+            <div class="muted">${t("Worker Payout on Completion", "काम पूर्ण पर मददगार को")}: <strong>${formatInr(split.workerNet)}</strong></div>
+          </div>
+          <label>${t("Payment Mode", "भुगतान माध्यम")}</label>
+          <select id="payMode">
+            <option value="razorpay_escrow">Razorpay (UPI / Card / Netbanking Escrow)</option>
+            <option value="cash_on_job">Cash on Job</option>
+          </select>
+          <div class="row" style="margin-top:14px;">
+            <button class="btn btn-primary" id="btnConfirmPay">${t("Confirm Hire & Hold Payment", "हायर करें और भुगतान करें")}</button>
+            <button class="btn" id="btnCancelPay">${t("Cancel", "रद्द करें")}</button>
+          </div>
+        `);
+        document.getElementById("btnCancelPay").onclick = closeModal;
+        document.getElementById("btnConfirmPay").onclick = () => {
+          const mode = document.getElementById("payMode").value;
+          job.status = "hired";
+          job.hiredWorkerId = offer.workerId;
+          job.agreedPaise = offer.amountPaise;
+          job.paymentMode = mode;
+          state.offers.forEach((o) => {
+            if (o.jobId === jobId) o.status = o.id === offerId ? "accepted" : "rejected";
+          });
+          const payStatus = mode === "cash_on_job" ? "cash_pending" : "held_in_escrow";
+          const payId = "pay-" + Date.now();
+          state.payments.unshift({
+            id: payId,
+            jobId,
+            workerId: offer.workerId,
+            mode,
+            grossPaise: split.grossPaise,
+            commissionBps: state.commissionBps,
+            commission: split.commission,
+            gst: split.gst,
+            workerNet: split.workerNet,
+            status: payStatus
+          });
+          if (mode === "razorpay_escrow") {
+            state.ledger.unshift({ id: "led-" + Date.now(), jobId, type: "hold", amountPaise: split.grossPaise, note: `Held at hire for ${job.title}` });
+          }
+          state.notifications.unshift({ id: "n-" + Date.now(), title: "Worker Hired", body: `${offer.workerName} hired for ${job.title}`, read: false });
+          closeModal();
+          save(); render();
+          toast(t("Hired & escrow held safely!", "मददगार चुना गया और भुगतान सुरक्षित!"));
+        };
+      }
+
+      function showChatModal(jobId) {
+        const job = state.jobs.find((j) => j.id === jobId);
+        if (!job) return;
+        const isHired = ["hired", "worker_done", "completed", "disputed"].includes(job.status);
+        const msgs = state.messages.filter((m) => m.jobId === jobId);
+        openModal(`
+          <h3>💬 ${esc(job.title)}</h3>
+          <div class="muted" style="margin-bottom:8px;">${isHired ? t("Hired job chat", "हायर किए गए काम की चैट") : t("Safety: Phone & UPI redacted before hire", "सुरक्षा: हायर होने तक फ़ोन और UPI छिपे हैं")}</div>
+          <div class="chat-box" id="chatBox">
+            ${msgs.length === 0 ? `<div class="muted">${t("No messages yet.", "अभी कोई संदेश नहीं है।")}</div>` : msgs.map((m) => `
+              <div class="bubble ${m.senderId === state.user.id ? "mine" : "other"}">
+                <div style="font-size:11px; font-weight:700;">${esc(m.senderName)}</div>
+                <div>${esc(m.body)}</div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="row">
+            <input id="chatInput" placeholder="${t("Write message...", "संदेश लिखें...")}" style="flex:1;" />
+            <button class="btn btn-primary" id="btnSendMsg">${t("Send", "भेजें")}</button>
+          </div>
+        `);
+        document.getElementById("btnSendMsg").onclick = () => {
+          const raw = document.getElementById("chatInput").value;
+          if (!raw.trim()) return;
+          const clean = redactPreHire(raw, isHired);
+          state.messages.push({ id: "m-" + Date.now(), jobId, senderId: state.user.id, senderName: state.user.name, body: clean.text });
+          save();
+          showChatModal(jobId);
+          if (clean.redacted) toast(t("Phone/UPI hidden until job is hired", "हायर होने तक फ़ोन/UPI छिपाया गया"));
+        };
+      }
+
+      function showNotificationsModal() {
+        state.notifications.forEach((n) => (n.read = true));
+        save();
+        openModal(`
+          <div class="row between">
+            <h3>🔔 ${t("Notifications", "सूचनाएं")}</h3>
+            <button class="btn" id="btnCloseNotif">${t("Close", "बंद करें")}</button>
+          </div>
+          <div style="margin-top:12px;">
+            ${state.notifications.length === 0 ? `<div class="muted">No notifications yet.</div>` : state.notifications.map((n) => `
+              <div class="card" style="padding:12px; margin-bottom:8px; background:var(--bg);">
+                <strong>${esc(n.title)}</strong>
+                <div class="muted">${esc(n.body)}</div>
+              </div>
+            `).join("")}
+          </div>
+        `);
+        document.getElementById("btnCloseNotif").onclick = () => { closeModal(); render(); };
+      }
+
+      function releasePaymentForJob(job) {
+        const pay = state.payments.find((p) => p.jobId === job.id);
+        if (pay && (pay.status === "held_in_escrow" || pay.status === "cash_pending")) {
+          pay.status = pay.mode === "cash_on_job" ? "cash_settled" : "released";
+          state.ledger.unshift(
+            { id: "led-r-" + Date.now(), jobId: job.id, type: "release", amountPaise: pay.workerNet, note: `Released to worker for ${job.title}` },
+            { id: "led-c-" + Date.now(), jobId: job.id, type: "commission_deduct", amountPaise: pay.commission, note: `Platform commission (${pay.commissionBps / 100}%)` },
+            { id: "led-g-" + Date.now(), jobId: job.id, type: "gst_deduct", amountPaise: pay.gst, note: "18% GST on commission" }
+          );
+          const worker = state.workers.find((w) => w.id === job.hiredWorkerId);
+          if (worker && pay.mode === "razorpay_escrow") {
+            worker.walletPaise += pay.workerNet;
+            worker.completed += 1;
+          }
+        }
+        job.status = "completed";
+      }
+
+      function bindWorkspaceEvents() {
+        const btnNew = document.getElementById("btnNewJob");
+        if (btnNew) btnNew.onclick = () => showPostJobModal(null);
+
+        document.querySelectorAll("[data-cat]").forEach((el) => {
+          el.onclick = () => showPostJobModal(el.getAttribute("data-cat"));
+        });
+        document.querySelectorAll("[data-hire]").forEach((el) => {
+          el.onclick = () => {
+            const [jobId, offerId] = el.getAttribute("data-hire").split("|");
+            showCheckoutModal(jobId, offerId);
+          };
+        });
+        document.querySelectorAll("[data-chat]").forEach((el) => {
+          el.onclick = () => showChatModal(el.getAttribute("data-chat"));
+        });
+        document.querySelectorAll("[data-done]").forEach((el) => {
+          el.onclick = () => {
+            const job = state.jobs.find((j) => j.id === el.getAttribute("data-done"));
+            if (job) {
+              job.status = "worker_done";
+              state.notifications.unshift({ id: "n-" + Date.now(), title: "Work Marked Done", body: `Confirm ${job.title} to release payment (48h auto-release).`, read: false });
+              save(); render(); toast(t("Marked complete!", "काम पूरा चिह्नित!"));
+            }
+          };
+        });
+        document.querySelectorAll("[data-confirm]").forEach((el) => {
+          el.onclick = () => {
+            const job = state.jobs.find((j) => j.id === el.getAttribute("data-confirm"));
+            if (job) {
+              releasePaymentForJob(job);
+              save(); render(); toast(t("Payment released to worker!", "भुगतान मददगार को जारी किया गया!"));
+            }
+          };
+        });
+        document.querySelectorAll("[data-cancel]").forEach((el) => {
+          el.onclick = () => {
+            const job = state.jobs.find((j) => j.id === el.getAttribute("data-cancel"));
+            if (job) {
+              const pay = state.payments.find((p) => p.jobId === job.id);
+              if (pay && pay.status === "held_in_escrow") {
+                const fee = job.status === "hired" ? Math.min(Math.floor((pay.grossPaise * 1000) / 10000), 15000) : 0;
+                pay.status = "refunded";
+                state.ledger.unshift({ id: "led-rf-" + Date.now(), jobId: job.id, type: "refund", amountPaise: pay.grossPaise - fee, note: `Refunded (Visit fee: ${formatInr(fee)})` });
+              }
+              job.status = "cancelled";
+              save(); render(); toast(t("Job cancelled & refund processed", "काम रद्द हुआ और रिफ़ंड प्रोसेस हुआ"));
+            }
+          };
+        });
+        document.querySelectorAll("[data-dispute]").forEach((el) => {
+          el.onclick = () => {
+            const jobId = el.getAttribute("data-dispute");
+            const job = state.jobs.find((j) => j.id === jobId);
+            if (!job) return;
+            openModal(`
+              <h3>⚠ ${t("Raise Dispute", "विवाद दर्ज करें")}</h3>
+              <label>${t("Reason", "कारण")}</label>
+              <textarea id="dispReason" rows="3" placeholder="Explain issue..."></textarea>
+              <div class="row" style="margin-top:12px;">
+                <button class="btn btn-danger" id="btnSubDisp">${t("Submit Dispute", "सबमिट करें")}</button>
+                <button class="btn" id="btnCanDisp">${t("Cancel", "रद्द करें")}</button>
+              </div>
+            `);
+            document.getElementById("btnCanDisp").onclick = closeModal;
+            document.getElementById("btnSubDisp").onclick = () => {
+              const reason = document.getElementById("dispReason").value.trim();
+              if (reason.length < 5) return toast("Enter dispute reason");
+              job.status = "disputed";
+              state.disputes.unshift({ id: "d-" + Date.now(), jobId, jobTitle: job.title, reason, status: "open" });
+              closeModal(); save(); render(); toast("Dispute opened");
+            };
+          };
+        });
+        document.querySelectorAll("[data-review]").forEach((el) => {
+          el.onclick = () => {
+            const jobId = el.getAttribute("data-review");
+            const job = state.jobs.find((j) => j.id === jobId);
+            if (!job) return;
+            openModal(`
+              <h3>★ ${t("Rate Helper", "मददगार को रेटिंग दें")}</h3>
+              <label>Stars (1–5)</label>
+              <select id="revStars"><option value="5">5 ★★★★★</option><option value="4">4 ★★★★</option><option value="3">3 ★★★</option><option value="2">2 ★★</option><option value="1">1 ★</option></select>
+              <label>Comment</label>
+              <textarea id="revNote" rows="2"></textarea>
+              <div class="row" style="margin-top:12px;">
+                <button class="btn btn-primary" id="btnSubRev">Submit</button>
+              </div>
+            `);
+            document.getElementById("btnSubRev").onclick = () => {
+              const stars = Number(document.getElementById("revStars").value);
+              const note = document.getElementById("revNote").value.trim();
+              state.reviews.push({ id: "rev-" + Date.now(), jobId, workerId: job.hiredWorkerId, rating: stars, comment: note });
+              closeModal(); save(); render(); toast("Review submitted!");
+            };
+          };
+        });
+
+        // Worker actions
+        const kycBtn = document.getElementById("btnSubmitKyc");
+        if (kycBtn) {
+          kycBtn.onclick = () => {
+            state.workers.push({
+              id: state.user.id,
+              name: state.user.name,
+              city: state.user.city,
+              phone: state.user.phone,
+              idType: document.getElementById("kycIdType").value,
+              last4: document.getElementById("kycLast4").value.trim() || "0000",
+              status: "pending",
+              skills: document.getElementById("kycSkills").value.split(",").map((s) => s.trim()),
+              rating: 5.0, reviews: 0, completed: 0, walletPaise: 0,
+              upi: document.getElementById("kycUpi").value.trim()
+            });
+            save(); render(); toast("KYC submitted for Admin approval");
+          };
+        }
+        document.querySelectorAll("[data-bid]").forEach((el) => {
+          el.onclick = () => {
+            const jobId = el.getAttribute("data-bid");
+            const me = state.workers.find((w) => w.id === state.user.id);
+            if (!me || me.status !== "approved") return;
+            openModal(`
+              <h3>${t("Send Price Offer", "₹ ऑफ़र भेजें")}</h3>
+              <label>Amount (₹)</label>
+              <input type="number" id="bidAmt" value="700" />
+              <label>ETA (minutes)</label>
+              <input type="number" id="bidEta" value="45" />
+              <label>Note</label>
+              <input id="bidNote" value="Can visit today with tools." />
+              <div class="row" style="margin-top:12px;">
+                <button class="btn btn-primary" id="btnSendBid">Send Offer</button>
+                <button class="btn" id="btnCancelBid">Cancel</button>
+              </div>
+            `);
+            document.getElementById("btnCancelBid").onclick = closeModal;
+            document.getElementById("btnSendBid").onclick = () => {
+              const rs = Number(document.getElementById("bidAmt").value);
+              const eta = Number(document.getElementById("bidEta").value) || 45;
+              const note = document.getElementById("bidNote").value.trim();
+              if (!(rs > 0)) return;
+              state.offers.unshift({ id: "off-" + Date.now(), jobId, workerId: me.id, workerName: me.name, rating: me.rating || 5.0, amountPaise: rs * 100, etaMins: eta, note, status: "pending" });
+              closeModal(); save(); render(); toast("Offer sent!");
+            };
+          };
+        });
+        const withdrawBtn = document.getElementById("btnWithdraw");
+        if (withdrawBtn) {
+          withdrawBtn.onclick = () => {
+            const me = state.workers.find((w) => w.id === state.user.id);
+            if (me && me.walletPaise >= 10000) {
+              const amt = me.walletPaise;
+              me.walletPaise = 0;
+              state.payouts.unshift({ id: "po-" + Date.now(), amountPaise: amt, upi: me.upi });
+              save(); render(); toast(`Razorpay Route payout ${formatInr(amt)} sent to ${me.upi}`);
+            }
+          };
+        }
+
+        // Admin actions
+        const commBtn = document.getElementById("btnSaveComm");
+        if (commBtn) {
+          commBtn.onclick = () => {
+            const pct = Number(document.getElementById("inpCommPct").value);
+            if (pct >= 0 && pct <= 50) {
+              state.commissionBps = Math.round(pct * 100);
+              save(); render(); toast(`Commission updated to ${pct}%`);
+            }
+          };
+        }
+        document.querySelectorAll("[data-kyc-ok]").forEach((el) => {
+          el.onclick = () => {
+            const w = state.workers.find((x) => x.id === el.getAttribute("data-kyc-ok"));
+            if (w) { w.status = "approved"; save(); render(); toast(`${w.name} approved!`); }
+          };
+        });
+        document.querySelectorAll("[data-kyc-no]").forEach((el) => {
+          el.onclick = () => {
+            const w = state.workers.find((x) => x.id === el.getAttribute("data-kyc-no"));
+            if (w) { w.status = "rejected"; save(); render(); toast(`${w.name} rejected`); }
+          };
+        });
+        document.querySelectorAll("[data-disp-refund]").forEach((el) => {
+          el.onclick = () => {
+            const d = state.disputes.find((x) => x.id === el.getAttribute("data-disp-refund"));
+            if (d) {
+              d.status = "resolved_refund";
+              const job = state.jobs.find((j) => j.id === d.jobId);
+              if (job) {
+                const pay = state.payments.find((p) => p.jobId === job.id);
+                if (pay) {
+                  pay.status = "refunded";
+                  state.ledger.unshift({ id: "led-dr-" + Date.now(), jobId: job.id, type: "refund", amountPaise: pay.grossPaise, note: "Admin dispute refund" });
+                }
+                job.status = "cancelled";
+              }
+              save(); render(); toast("Dispute refunded to customer");
+            }
+          };
+        });
+        document.querySelectorAll("[data-disp-release]").forEach((el) => {
+          el.onclick = () => {
+            const d = state.disputes.find((x) => x.id === el.getAttribute("data-disp-release"));
+            if (d) {
+              d.status = "resolved_release";
+              const job = state.jobs.find((j) => j.id === d.jobId);
+              if (job) releasePaymentForJob(job);
+              save(); render(); toast("Dispute resolved & escrow released");
+            }
+          };
+        });
+      }
+
+      function render() {
+        renderToolbar();
+        if (state.screen === "auth") {
+          renderAuthScreen();
+          return;
+        }
+        const root = document.getElementById("appRoot");
+        if (state.user.role === "customer") root.innerHTML = renderCustomerWorkspace();
+        else if (state.user.role === "worker") root.innerHTML = renderWorkerWorkspace();
+        else root.innerHTML = renderAdminWorkspace();
+        bindWorkspaceEvents();
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
